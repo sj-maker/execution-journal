@@ -1,0 +1,21 @@
+/uploads/*
+!/uploads/.htaccess
+!/uploads/.gitkeep
+/.env
+/*.log
+/tests/.tmp/
+/tests/runtime/
+/.preview/
+/preview*.jpg
+# Local credentials and private trading data never belong in Git.
+/config.php
+/bridge/local.php
+/bridge/runtime/
+/bridge/__pycache__/
+/.local-runtime/
+/.env.*
+!/.env.example
+*.pyc
+*.bak
+*.sql.gz
+*.zip
