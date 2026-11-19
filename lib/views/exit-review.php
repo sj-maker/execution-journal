@@ -1,0 +1,8 @@
+<form id="exitReviewForm" class="post-trade-mental" aria-labelledby="exitReviewTitle">
+  <div class="post-mental-heading"><div><p class="eyebrow">EXIT REVIEW</p><h3 id="exitReviewTitle">保本与离场记录</h3></div><span id="exitSavedStatus" class="mini-label" role="status">未记录</span></div>
+  <p class="post-mental-intro">补录实际平仓时间和过程数据。MFE / MAE 为你的记录，不由截图自动推断；这些字段不改变最终 R 或执行分。</p>
+  <label class="field"><span>实际平仓时间</span><input id="exitCloseTime" name="close_time" type="datetime-local" step="1"><small>账单导入的时间保持只读。</small></label>
+  <label class="field"><span>离场原因</span><select id="exitReason" name="exit_reason"><option value="">未记录</option><option value="BE">保本止损</option><option value="STOP_LOSS">正常止损</option><option value="TAKE_PROFIT">目标止盈</option><option value="MANUAL">主动离场</option><option value="OTHER">其他原因</option></select></label>
+  <div class="form-grid"><label class="field"><span>原计划目标（R）</span><input id="exitPlannedR" name="planned_r" type="number" min="0.01" max="999.99" step="0.01" placeholder="未记录时留空"></label><label class="field"><span>最大有利波动 MFE（R）</span><input id="exitMfeR" name="mfe_r" type="number" min="0" max="999.99" step="0.01" placeholder="未记录时留空"></label><label class="field"><span>最大不利波动 MAE（R）</span><input id="exitMaeR" name="mae_r" type="number" min="0" max="999.99" step="0.01" placeholder="未记录时留空"><small>填写正数幅度，例如 0.5R。</small></label></div>
+  <div id="exitReviewError" class="form-error" role="alert" hidden></div><div class="post-mental-actions"><small>独立保存，不调用 AI，不修改入场模型。</small><button id="exitReviewSave" class="button button-primary" type="submit">保存离场记录</button></div>
+</form>

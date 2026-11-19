@@ -1,0 +1,402 @@
+[
+  [
+    "每周复盘",
+    "Weekly Review"
+  ],
+  [
+    "把一周的执行，变成下一周的行动。",
+    "Turn this week’s execution into next week’s actions."
+  ],
+  [
+    "根据真实交易、计划和模型记录生成复盘，找出反复出现的偏离。",
+    "Review actual trades, plans and model records to identify recurring deviations."
+  ],
+  [
+    "上一周",
+    "Previous week"
+  ],
+  [
+    "下一周",
+    "Next week"
+  ],
+  [
+    "选择周内日期",
+    "Choose a date in the week"
+  ],
+  [
+    "周一至周日 · 按开仓日期统计",
+    "Monday–Sunday · Grouped by entry date"
+  ],
+  [
+    "这一周还没有交易记录",
+    "No trades recorded this week"
+  ],
+  [
+    "有记录后自动生成统计。你仍然可以写下本周反思和下周行动。",
+    "Statistics appear as trades are recorded. You can still write reflections and next week’s actions."
+  ],
+  [
+    "前往交易画廊",
+    "Open trade gallery"
+  ],
+  [
+    "每周执行摘要",
+    "Weekly execution summary"
+  ],
+  [
+    "本周累计结果",
+    "Weekly cumulative result"
+  ],
+  [
+    "等待本周记录",
+    "Waiting for this week’s records"
+  ],
+  [
+    "平均执行力",
+    "Average execution score"
+  ],
+  [
+    "仅统计已复盘订单",
+    "Audited trades only"
+  ],
+  [
+    "交易与复盘进度",
+    "Trades and review progress"
+  ],
+  [
+    "笔已复盘",
+    "audited trades"
+  ],
+  [
+    "笔待复盘",
+    "pending trades"
+  ],
+  [
+    "高纪律交易占比",
+    "High-discipline trade share"
+  ],
+  [
+    "执行分 ≥80 · 以已复盘订单为基数",
+    "Score ≥80 · Share of audited trades"
+  ],
+  [
+    "每日结果与执行",
+    "Daily results and execution"
+  ],
+  [
+    "包含待复盘订单的 R，执行分只统计已复盘订单。",
+    "R includes pending trades; execution scores include audited trades only."
+  ],
+  [
+    "本周每日 R 与执行分图表",
+    "Weekly daily R and execution chart"
+  ],
+  [
+    "图表正在加载；下方表格可查看全部每日记录。",
+    "Chart loading. The table below contains all daily records."
+  ],
+  [
+    "每日数据",
+    "Daily data"
+  ],
+  [
+    "累计 R",
+    "Cumulative R"
+  ],
+  [
+    "本周自动复盘",
+    "Automatic weekly review"
+  ],
+  [
+    "根据本地记录归纳，随交易与复盘自动更新。",
+    "Derived from local records and updated as trades are reviewed."
+  ],
+  [
+    "本地生成",
+    "Generated locally"
+  ],
+  [
+    "下周建议聚焦",
+    "Suggested focus for next week"
+  ],
+  [
+    "填入下周重点",
+    "Use as next week’s focus"
+  ],
+  [
+    "已锁定盘前计划",
+    "Locked pre-session plans"
+  ],
+  [
+    "顺应计划方向",
+    "Aligned with planned direction"
+  ],
+  [
+    "胜 / 负 / 保本",
+    "Wins / Losses / Breakeven"
+  ],
+  [
+    "处理待复盘订单 ↗",
+    "Review pending trades ↗"
+  ],
+  [
+    "重复出现的行为",
+    "Recurring behaviors"
+  ],
+  [
+    "每笔交易在同一行为类别中只计一次。",
+    "Each trade is counted once per behavior category."
+  ],
+  [
+    "最常未完成的模型标准",
+    "Most frequently unmet model criteria"
+  ],
+  [
+    "按保存的模型版本核对",
+    "Checked against the saved model version"
+  ],
+  [
+    "模型与版本表现",
+    "Performance by model and version"
+  ],
+  [
+    "不同版本分别统计，保留当时的评估依据。",
+    "Versions are grouped separately to preserve the original evaluation criteria."
+  ],
+  [
+    "本周暂无模型交易样本",
+    "No model trade samples this week"
+  ],
+  [
+    "样本少时请谨慎解释表现；盈利结果不会代替执行评分。",
+    "Interpret small samples cautiously. Profits do not replace execution scores."
+  ],
+  [
+    "我的每周复盘",
+    "My weekly reflection"
+  ],
+  [
+    "保留自己的判断，为下周写下一项可执行的改变。",
+    "Record your own assessment and one actionable change for next week."
+  ],
+  [
+    "每周复盘内容",
+    "Weekly reflection"
+  ],
+  [
+    "这周做对了什么？",
+    "What went well this week?"
+  ],
+  [
+    "写下值得继续保持的等待、准备和执行。",
+    "Record the patience, preparation and execution you want to repeat."
+  ],
+  [
+    "这周学到了什么？",
+    "What did you learn this week?"
+  ],
+  [
+    "哪种偏离反复出现？当时的触发因素是什么？",
+    "Which deviations recurred, and what triggered them?"
+  ],
+  [
+    "下周只改善的一项行为",
+    "One behavior to improve next week"
+  ],
+  [
+    "选一个最需要改变的行为，保持具体。",
+    "Choose one behavior to change and be specific."
+  ],
+  [
+    "可检查的行动与停止条件",
+    "Measurable actions and stop conditions"
+  ],
+  [
+    "写清何时执行、如何检查，以及需要暂停的条件。",
+    "Specify when to act, how to check it and when to pause."
+  ],
+  [
+    "含货币金额的已有内容已遮盖并设为只读，保存时保留原文。",
+    "Existing text containing currency amounts is masked and read-only. Saving preserves the original."
+  ],
+  [
+    "结果与风险请使用 R 表达。复盘笔记只保存在本机。",
+    "Express results and risk in R. Reflection notes stay on this computer."
+  ],
+  [
+    "选择一周，开始整理。",
+    "Choose a week to begin."
+  ],
+  [
+    "保存每周复盘",
+    "Save weekly reflection"
+  ],
+  [
+    "较上一周",
+    "Compared with last week"
+  ],
+  [
+    "上一周无交易，暂无对比基准",
+    "No trades last week; no comparison baseline"
+  ],
+  [
+    "个百分点",
+    "percentage points"
+  ],
+  [
+    "本周暂无行为样本",
+    "No behavior samples this week"
+  ],
+  [
+    "已复盘样本中暂无未完成标准",
+    "No unmet criteria in the audited samples"
+  ],
+  [
+    "每日累计 R",
+    "Daily cumulative R"
+  ],
+  [
+    "每周复盘数据格式不正确，请重新读取。",
+    "The weekly review data is invalid. Reload to retry."
+  ],
+  [
+    "已保存，可继续补充",
+    "Saved; you can keep editing"
+  ],
+  [
+    "尚未保存本周复盘",
+    "This week’s reflection has not been saved"
+  ],
+  [
+    "结果与风险请使用 R 表达。",
+    "Express results and risk in R."
+  ],
+  [
+    "当前每周复盘尚未保存，切换周会放弃修改，是否继续？",
+    "Your weekly reflection is unsaved. Switching weeks will discard changes. Continue?"
+  ],
+  [
+    "用自动建议替换当前的下周重点？",
+    "Replace your current focus with the automatic suggestion?"
+  ],
+  [
+    "每周复盘已保存。",
+    "Weekly reflection saved."
+  ],
+  [
+    "交易记录已更新，保存笔记后可重新读取统计。",
+    "Trade records changed. Save your notes, then reload the statistics."
+  ],
+  [
+    "未选择模型",
+    "No model selected"
+  ],
+  [
+    "历史模型",
+    "Historical model"
+  ],
+  [
+    "未分配模型版本",
+    "No model version assigned"
+  ],
+  [
+    "历史版本",
+    "Historical version"
+  ],
+  [
+    "提前移保本",
+    "Early breakeven move"
+  ],
+  [
+    "无计划交易",
+    "Unplanned trade"
+  ],
+  [
+    "逆势偏离 Bias",
+    "Against the planned bias"
+  ],
+  [
+    "超限强行开单",
+    "Entry beyond risk limits"
+  ],
+  [
+    "所有结果按开仓日期归入本周，包含待复盘订单；平均执行分仅统计已复盘订单。",
+    "Results are grouped by entry date and include pending trades; average execution scores include audited trades only."
+  ],
+  [
+    "本周暂无交易记录",
+    "No trades recorded this week"
+  ],
+  [
+    "选择有交易记录的周，或先记录本周的观察与下周目标。",
+    "Choose a week with trades, or record this week’s observations and next week’s goals."
+  ],
+  [
+    "下周先锁定盘前计划，并为每个关键决策保留截图。",
+    "Lock the pre-session plan first next week and keep screenshots of key decisions."
+  ],
+  [
+    "待复盘订单尚不能代表执行质量，请补齐模型自评和截图。",
+    "Pending trades do not yet indicate execution quality. Complete their model checks and screenshots."
+  ],
+  [
+    "本周存在高执行分的正常亏损，复盘重点应放在过程而非单笔结果。",
+    "Some normal losses had high execution scores. Review the process rather than the outcome of one trade."
+  ],
+  [
+    "下周亏损后先完成冷静期与复盘，再决定是否继续记录新交易。",
+    "After a loss next week, complete the cooling-off period and review before deciding whether to record another trade."
+  ],
+  [
+    "下周入场前先核对自己的模型条件，缺少条件时记录观察而不是追单。",
+    "Check your model conditions before entering next week. Record an observation when conditions are missing."
+  ],
+  [
+    "下周调整止损前先核对模型条件，并保存调整前后的证据。",
+    "Check your model conditions before adjusting stops next week, and keep evidence before and after each adjustment."
+  ],
+  [
+    "下周每个交易日前先锁定计划，再记录新交易。",
+    "Lock each day’s plan next week before recording new trades."
+  ],
+  [
+    "下周入场前核对已锁定的方向，偏离时先写清原因。",
+    "Check the locked directional bias before entering next week. Write down the reason for any deviation."
+  ],
+  [
+    "下周触及笔数或亏损红线后，转入盘后复盘。",
+    "Switch to post-session review when the trade count or loss limit is reached next week."
+  ],
+  [
+    "相同行为在本周重复出现，优先选择一项行为建立具体检查步骤。",
+    "The same behavior recurred this week. Choose one behavior and define a specific check for it."
+  ],
+  [
+    "模型标准统计使用每笔交易保存的版本，标准漏项包含自评未勾选和 AI 明确否决。",
+    "Criterion statistics use each trade’s saved model version. Unmet items include unchecked self-assessments and explicit AI failures."
+  ],
+  [
+    "先补齐待复盘订单",
+    "Complete pending reviews first"
+  ],
+  [
+    "优先处理重复违规",
+    "Address recurring violations first"
+  ],
+  [
+    "保持可重复的执行过程",
+    "Keep the execution process repeatable"
+  ],
+  [
+    "先补齐本周待复盘订单的截图与 SOP，再确定下周的一项改进行为。",
+    "Complete screenshots and SOP reviews for this week’s pending trades, then choose one behavior to improve next week."
+  ],
+  [
+    "下周只选择一项最常漏掉的模型标准，入场前逐条核对并留存证据。",
+    "Choose one frequently missed model criterion next week, check it before entry and retain evidence."
+  ],
+  [
+    "下周继续按已锁定的计划执行，并保留入场、管理和离场证据。",
+    "Continue following locked plans next week and retain entry, management and exit evidence."
+  ]
+]

@@ -1,0 +1,5 @@
+<dialog id="chartZoomDialog" class="chart-zoom-dialog" aria-labelledby="chartZoomHeading" aria-describedby="chartZoomHint">
+  <header class="chart-zoom-heading"><div><p class="eyebrow">CHART VIEW</p><h2 id="chartZoomHeading">放大图表</h2><p id="chartZoomName" data-i18n-skip></p></div><button id="chartZoomClose" class="button button-ghost" type="button" aria-label="关闭放大图表">关闭 ×</button></header>
+  <div class="chart-zoom-toolbar" aria-label="图表缩放控制"><button id="chartZoomMinus" class="button button-ghost" type="button" aria-label="缩小图表">−</button><output id="chartZoomScale" aria-live="polite">100%</output><button id="chartZoomPlus" class="button button-ghost" type="button" aria-label="继续放大图表">＋</button><button id="chartZoomReset" class="button button-ghost" type="button">还原大小</button><span id="chartZoomHint">按 Esc 关闭；放大后可滚动查看，关闭后恢复原位置。</span></div>
+  <div id="chartZoomViewport" class="chart-zoom-viewport" tabindex="0"><div id="chartZoomContent" class="chart-zoom-content"></div></div>
+</dialog>

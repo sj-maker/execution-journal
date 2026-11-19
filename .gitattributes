@@ -1,0 +1,9 @@
+* text=auto
+*.php text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+*.sql text eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+tests/fixtures/statements/mt5-utf16.csv -text

@@ -1,0 +1,15 @@
+    <section class="kpi-grid" aria-label="执行力核心指标">
+      <article class="kpi-card"><div class="kpi-heading"><span>平均执行力得分</span><span class="kpi-symbol mint"><?= designIcon('shield') ?></span></div><div class="kpi-number mint"><span id="averageScore">—</span><small>%</small></div><div class="kpi-footer"><span class="tiny-bar"><span id="averageBar"></span></span><span>纪律，是唯一可控的优势</span></div></article>
+      <article id="revengeCard" class="kpi-card"><div class="kpi-heading"><span>报复性交易</span><span class="kpi-symbol"><?= designIcon('warning') ?></span></div><div class="kpi-number"><span id="revengeCount">—</span><small>次</small></div><div class="kpi-footer"><span class="period-tag">近 30 天</span><span id="revengeHint">亏损后 15 分钟冷静期</span></div></article>
+      <article class="kpi-card"><div class="kpi-heading"><span>FOMO 追单</span><span class="kpi-symbol amber"><?= designIcon('clock') ?></span></div><div class="kpi-number"><span id="fomoCount">—</span><small>次</small></div><div class="kpi-footer"><span class="period-tag">近 30 天</span><span>按选定模型等待入场</span></div></article>
+      <article class="kpi-card sop-card"><div class="kpi-heading"><span>SOP / 违规胜率</span><span class="mini-label">≥ 80 分</span></div><div class="comparison"><div><strong class="mint" id="sopWinRate">—</strong><span>SOP 胜率</span></div><span class="versus">vs</span><div><strong id="violationWinRate">—</strong><span>违规胜率</span></div></div><div class="kpi-footer"><span>完美 SOP 保本率 <strong id="sopBeRate">—</strong></span><span id="sopSample">样本 — 笔</span></div></article>
+    </section>
+
+    <section class="charts-grid" aria-label="执行力图表">
+      <article class="panel discipline-panel"><div class="panel-heading"><div><h2>纪律执行力累计曲线 <span class="info-tip" title="每笔 ≥80 分交易 +10；FOMO −40、报复性交易 −50，可叠加；其余违规按程度回撤。与盈亏金额无关。">i</span></h2><p>好执行会积累，即使这一笔没有盈利。</p></div><span class="chart-legend"><i></i>纪律积分</span></div><div class="chart-area"><canvas id="disciplineChart" aria-label="纪律执行力累计曲线" role="img"></canvas><div id="disciplineFallback" class="chart-fallback" hidden></div></div><div class="chart-caption"><span class="legend-dot positive"></span> ≥80 分：纪律向上 <span class="caption-separator">/</span><span class="legend-dot negative"></span> 追单、报复：纪律回撤</div></article>
+      <article class="panel allocation-panel"><div class="panel-heading"><div><h2>执行分布</h2><p>按执行力得分区间划分</p></div><span class="mini-label">已复盘样本</span></div><div class="donut-stack"><canvas id="executionDonut" role="img" aria-label="执行力得分区间占比"></canvas><div class="donut-center"><strong id="donutTotal">0</strong><span>笔交易</span></div></div><div id="donutLegend" class="donut-legend"></div></article>
+    </section>
+
+
+<section class="score-comparison">      <article class="panel"><div class="panel-heading"><div><h2>执行质量与交易结果</h2><p>执行力得分区间 vs 平均 R 倍数</p></div><span class="mini-label">已复盘样本</span></div><div class="chart-area"><canvas id="scoreChart" aria-label="不同执行力得分区间的平均 R 倍数" role="img"></canvas><div id="scoreFallback" class="chart-fallback" hidden></div></div><div class="chart-caption">用长期样本观察模型，避免被单笔盈亏牵着走。</div></article>
+</section>

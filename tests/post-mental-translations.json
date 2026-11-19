@@ -1,0 +1,94 @@
+[
+  [
+    "交易后心理状态",
+    "Post-trade mental state"
+  ],
+  [
+    "离场后的主要感受",
+    "Main feeling after exit"
+  ],
+  [
+    "交易后的感受与下一步",
+    "Post-trade feelings and next step"
+  ],
+  [
+    "交易后感受笔记",
+    "Post-trade reflection notes"
+  ],
+  [
+    "平静接受",
+    "Calm acceptance"
+  ],
+  [
+    "释然放松",
+    "Relieved"
+  ],
+  [
+    "懊恼不甘",
+    "Frustrated"
+  ],
+  [
+    "后悔操作",
+    "Regret about the decision"
+  ],
+  [
+    "兴奋想继续",
+    "Excited to keep trading"
+  ],
+  [
+    "焦虑不安",
+    "Anxious"
+  ],
+  [
+    "疲惫",
+    "Tired"
+  ],
+  [
+    "记录离场后的真实感受，帮助下次开仓前复盘。此处不影响执行评分。",
+    "Record your actual feelings after exit to review before your next entry. These notes do not affect execution scoring."
+  ],
+  [
+    "例如：保本离场后有些不甘，先离开屏幕，等下一次符合模型的机会。",
+    "For example: I felt frustrated after breakeven. I stepped away and waited for the next setup that met my model."
+  ],
+  [
+    "笔记中的货币金额已隐藏，保存时保留原文。",
+    "Currency amounts in these notes are hidden. Saving preserves the original text."
+  ],
+  [
+    "以 R 重写感受",
+    "Rewrite feelings in R"
+  ],
+  [
+    "独立保存，不会重新调用 AI 或改变 R 结果。",
+    "Saved independently, without calling AI again or changing the R result."
+  ],
+  [
+    "保存交易后感受",
+    "Save post-trade feelings"
+  ],
+  [
+    "正在保存感受…",
+    "Saving feelings…"
+  ],
+  [
+    "有未保存的感受",
+    "Unsaved feelings"
+  ],
+  [
+    "感受已保存",
+    "Feelings saved"
+  ],
+  [
+    "交易后感受未保存，请重试。",
+    "Post-trade feelings were not saved. Please retry."
+  ],
+  [
+    "交易后感受返回记录不一致，请重新读取。",
+    "The returned post-trade record does not match. Reload the trade."
+  ],
+  [
+    "交易后感受 ↓",
+    "Post-trade feelings ↓"
+  ]
+]
