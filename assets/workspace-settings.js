@@ -1,13 +1,12 @@
 'use strict';
 window.JournalPreferences = (() => {
-  const defaults = Object.freeze({defaultBlind:true, defaultPeriod:'all', density:'comfortable', default_1r_risk:100, language:'zh-CN'});
+  const defaults = Object.freeze({defaultBlind:true, defaultPeriod:'all', density:'comfortable', language:'zh-CN'});
   const key = 'execution-journal:display:v1';
   function normalize(value) {
     const source = value && typeof value === 'object' ? value : {};
     return {
       // Historical browser settings must never restore the removed reveal mode.
       defaultBlind: true,
-      default_1r_risk:Number.isFinite(Number(source.default_1r_risk))&&Number(source.default_1r_risk)>0&&Number(source.default_1r_risk)<=1000000000?Number(source.default_1r_risk):100,
       language:source.language==='en'?'en':'zh-CN',
       defaultPeriod: ['all','week','month','year'].includes(source.defaultPeriod) ? source.defaultPeriod : 'all',
       density: ['comfortable','compact'].includes(source.density) ? source.density : 'comfortable',

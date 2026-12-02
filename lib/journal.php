@@ -166,7 +166,7 @@ function journalSelectedModel(PDO $pdo, array $input): array
     $model = findSetupModel($pdo, $id);
     if (!$model || !$model['is_active']) throw new InvalidArgumentException('选定的交易模型不存在或已归档。');
     if ($model['version'] !== $version) throw new InvalidArgumentException('该模型已更新，请重新选择模型并填写自评。');
-    return array_intersect_key($model, array_flip(['id','name','description','rules','version']));
+    return array_intersect_key($model, array_flip(['id','name','description','rules','version','reference_images']));
 }
 
 function recordAiStatus(string $status): void

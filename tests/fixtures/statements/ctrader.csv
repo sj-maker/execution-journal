@@ -1,3 +1,0 @@
-﻿Position ID,Symbol,Opening Direction,Opening Time,Closing Time,Entry Price,Closing Price,Net USD,Comment
-C1001,NAS100.cash,Buy,2026-11-02 09:00:00,2026-11-02 10:00:00,20000.1234567,20100.1234567,185.00,"Synthetic only, not an actual trade"
-C1002,GOLD,Sell,2026-11-02 11:00:00,2026-11-02 12:00:00,2700.25,2710.50,-100.00,Synthetic only

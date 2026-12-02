@@ -57,7 +57,6 @@ if(process.argv.includes('--live'))(async()=>{
  const weekly=await api('/api.php?action=weekly_review&date='+date);const inWeek=data.trades.filter(t=>t.trade_time.slice(0,10)>=weekly.week.start&&t.trade_time.slice(0,10)<weekly.week.end_exclusive);
  assert.equal(weekly.stats.trade_count,inWeek.length);assert.equal(Math.round(weekly.stats.total_r*100),cents(inWeek));assert.equal(weekly.stats.pending_count,inWeek.filter(t=>t.audit_status==='pending').length);
  const scored=inWeek.filter(t=>t.audit_status!=='pending'&&t.execution_score!==null);assert.equal(weekly.stats.audited_count,scored.length);if(scored.length)assert(Math.abs(weekly.stats.average_score-scored.reduce((s,t)=>s+t.execution_score,0)/scored.length)<=.051);
- const mode=await api('/api.php?action=mt5_background_status');assert.equal(typeof mode.enabled,'boolean');
  const reread=await api('/api.php?action=dashboard');assert.equal(reread.revision,data.revision,'Read verification must not mutate trades');
- console.log('PASS: live dashboard/client charts/daily risk/weekly review share the same records and R totals. '+JSON.stringify({total:data.trades.length,audited:data.stats.audited_count,pending:data.stats.pending_count,today:today.length,selected_week:inWeek.length,background_sync:mode.enabled}));
+ console.log('PASS: live dashboard/client charts/daily risk/weekly review share the same records and R totals. '+JSON.stringify({total:data.trades.length,audited:data.stats.audited_count,pending:data.stats.pending_count,today:today.length,selected_week:inWeek.length}));
 })().catch(error=>{console.error(error);process.exitCode=1;});

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 class ModelConflictException extends RuntimeException {}
+require_once __DIR__ . '/model_images.php';
 
 /** Reusable setup definitions. Trading rules belong to the user's models. */
 function modelTextValue(array $input, string $key, int $limit, bool $required = false): string
@@ -113,6 +114,11 @@ function ensureModelSchema(PDO $pdo): void
             updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             PRIMARY KEY (id), KEY idx_setup_models_active (is_active, name)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci")->execute();
+        $modelImages = $pdo->prepare('SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = :schema_name AND TABLE_NAME = :table_name AND COLUMN_NAME = :column_name');
+        $modelImages->execute(['schema_name' => $database, 'table_name' => 'setup_models', 'column_name' => 'reference_images_json']);
+        if ((int) $modelImages->fetchColumn() === 0) {
+            $pdo->prepare('ALTER TABLE setup_models ADD COLUMN reference_images_json LONGTEXT NULL')->execute();
+        }
         $table = $pdo->prepare('SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = :schema_name AND TABLE_NAME = :table_name');
         $table->execute(['schema_name' => $database, 'table_name' => 'trades']);
         if ((int) $table->fetchColumn() !== 1) {
@@ -147,7 +153,7 @@ function ensureModelSchema(PDO $pdo): void
 function publicSetupModel(array $row): array
 {
     $rules = json_decode((string) $row['rules_json'], true, 32, JSON_THROW_ON_ERROR);
-    return ['id' => (int) $row['id'], 'name' => $row['name'], 'description' => $row['description'], 'rules' => normalizeModelRules($rules), 'version' => (int) $row['version'], 'is_active' => (int) $row['is_active'], 'created_at' => $row['created_at'], 'updated_at' => $row['updated_at']];
+    return ['id' => (int) $row['id'], 'name' => $row['name'], 'description' => $row['description'], 'rules' => normalizeModelRules($rules), 'reference_images' => storedModelExamples($row), 'version' => (int) $row['version'], 'is_active' => (int) $row['is_active'], 'created_at' => $row['created_at'], 'updated_at' => $row['updated_at']];
 }
 
 function listSetupModels(PDO $pdo, bool $includeArchived = true): array
@@ -167,22 +173,42 @@ function findSetupModel(PDO $pdo, int $id): ?array
     return $row === false ? null : publicSetupModel($row);
 }
 
-function saveSetupModel(PDO $pdo, array $input): array
+function saveSetupModel(PDO $pdo, array $input, array $uploadGroup = []): array
 {
     $model = normalizeModelInput($input);
     ensureModelSchema($pdo);
-    $parameters = ['name' => $model['name'], 'description' => $model['description'], 'rules_json' => json_encode($model['rules'], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)];
-    if (isset($model['id'])) {
-        $query = $pdo->prepare('UPDATE setup_models SET name = :name, description = :description, rules_json = :rules_json, version = version + 1 WHERE id = :id AND version = :version');
-        $query->execute($parameters + ['id' => $model['id'], 'version' => $model['version']]);
-        if ($query->rowCount() !== 1) {
-            throw new ModelConflictException('模型不存在或已被其他页面更新，请重新打开最新版本再保存。');
+    $before = isset($model['id']) ? findSetupModel($pdo, $model['id']) : null;
+    if (isset($model['id']) && (!$before || !$before['is_active'] || $before['version'] !== $model['version'])) {
+        throw new ModelConflictException('模型不存在、已归档或已被其他页面更新，请重新打开最新版本。');
+    }
+    $images = retainedModelExamples($input, $before['reference_images'] ?? []);
+    $files = modelExampleUploads($uploadGroup);
+    if (count($images) + count($files) > MODEL_EXAMPLE_LIMIT) throw new InvalidArgumentException('每个模型最多保存 4 张示例图。');
+    $captions = $input['new_image_captions'] ?? array_fill(0, count($files), '');
+    if (!is_array($captions) || !array_is_list($captions) || count($captions) !== count($files)) throw new InvalidArgumentException('示例图说明与上传图片数量不一致。');
+    $captions = array_map(static fn($caption) => modelTextValue(['caption' => $caption], 'caption', 160), $captions);
+    $newPaths = [];
+    try {
+        if ($files) require_once __DIR__ . '/media.php';
+        foreach ($files as $index => $file) {
+            $path = archiveUploadedScreenshot($file);
+            $newPaths[] = $path;
+            $images[] = ['path' => $path, 'caption' => $captions[$index]];
         }
-        $id = $model['id'];
-    } else {
-        $query = $pdo->prepare('INSERT INTO setup_models (name, description, rules_json) VALUES (:name, :description, :rules_json)');
-        $query->execute($parameters);
-        $id = (int) $pdo->lastInsertId();
+        $parameters = ['name' => $model['name'], 'description' => $model['description'], 'rules_json' => json_encode($model['rules'], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), 'reference_images_json' => json_encode($images, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)];
+        if (isset($model['id'])) {
+            $query = $pdo->prepare('UPDATE setup_models SET name = :name, description = :description, rules_json = :rules_json, reference_images_json = :reference_images_json, version = version + 1 WHERE id = :id AND version = :version AND is_active = 1');
+            $query->execute($parameters + ['id' => $model['id'], 'version' => $model['version']]);
+            if ($query->rowCount() !== 1) throw new ModelConflictException('模型不存在或已被其他页面更新，请重新打开最新版本再保存。');
+            $id = $model['id'];
+        } else {
+            $query = $pdo->prepare('INSERT INTO setup_models (name, description, rules_json, reference_images_json) VALUES (:name, :description, :rules_json, :reference_images_json)');
+            $query->execute($parameters);
+            $id = (int) $pdo->lastInsertId();
+        }
+    } catch (Throwable $error) {
+        discardNewModelExamples($newPaths);
+        throw $error;
     }
     return findSetupModel($pdo, $id) ?? throw new RuntimeException('模型已保存，请刷新模型库。');
 }

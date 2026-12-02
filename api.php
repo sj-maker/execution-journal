@@ -4,33 +4,6 @@ require_once __DIR__ . '/lib/journal.php';
 
 runJsonEndpoint(function (): array {
     $action = $_GET['action'] ?? 'dashboard';
-    if($action==='mt5_background_status') {
-        if(($_SERVER['REQUEST_METHOD']??'')!=='GET')jsonResponse(['ok'=>false,'message'=>'此操作需要 GET 请求。'],405);
-        require_once __DIR__.'/lib/mt5_background.php';
-        if(session_status()===PHP_SESSION_ACTIVE)session_write_close();
-        return mt5BackgroundStatus();
-    }
-    if(in_array($action,['mt5_background_enable','mt5_background_disable'],true)) {
-        $input=requestJson();require_once __DIR__.'/lib/mt5_background.php';
-        return $action==='mt5_background_enable'?mt5EnableBackground(db(),$input):mt5DisableBackground();
-    }
-    if ($action === 'mt5_terminals') {
-        if (($_SERVER['REQUEST_METHOD']??'')!=='GET') jsonResponse(['ok'=>false,'message'=>'此操作需要 GET 请求。'],405);
-        require_once __DIR__.'/lib/mt5_sync.php';
-        if(session_status()===PHP_SESSION_ACTIVE)session_write_close();
-        return mt5TerminalList();
-    }
-    if (in_array($action,['mt5_check','mt5_preview','mt5_import'],true)) {
-        $input=requestJson();
-        require_once __DIR__.'/lib/mt5_sync.php';
-        if($action==='mt5_check') {
-            $checked=mt5RunBridge($input,'check');
-            $identity=mt5AccountIdentity($checked['account']??[]);
-            return ['ok'=>true,'terminal_id'=>$checked['terminal_id'],'account'=>$identity+['currency'=>(string)($checked['account']['currency']??'')]];
-        }
-        if($action==='mt5_preview')return mt5StorePreview(mt5BuildPreview(db(),mt5ApplyOpeningFloor(mt5RunBridge($input,'preview'),$input['since'])));
-        return mt5ImportPreview(db(),mt5ConsumePreview($input));
-    }
     if ($action === 'exit_review') {
         $input=requestJson();
         require_once __DIR__.'/lib/exit_review.php';
@@ -88,7 +61,8 @@ runJsonEndpoint(function (): array {
         return ['ok'=>true,'models'=>listSetupModels(db())];
     }
     if ($action === 'model_save') {
-        $model=saveSetupModel(db(),requestJson(262144));
+        $input=requestSetupModelInput();
+        $model=saveSetupModel(db(),$input,$_FILES['model_images']??[]);
         return ['ok'=>true,'model'=>$model,'message'=>'模型已保存。历史交易保留原模型版本。'];
     }
     if ($action === 'model_archive') {

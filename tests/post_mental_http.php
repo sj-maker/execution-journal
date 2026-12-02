@@ -93,8 +93,9 @@ try {
     mentalHttpJson('/api.php?action=post_trade_mental',['id'=>$id,'post_trade_emotion'=>'RELIEVED','post_trade_notes'=>'Accepted the planned BE and stopped.'],$csrf);
     $persisted=mentalHttpRow($pdo,$id);mentalHttpMigration($pdo);mentalHttpMigration($pdo);
     mentalHttpCheck(mentalHttpRow($pdo,$id)===$persisted,'Manual migration is repeatable and preserves stored reflections');
-    $import=mentalHttpJson('/api/import_trades.php',['trades'=>[['external_ticket_id'=>'MENTAL-TEST-PENDING-1','import_source'=>'mt5','symbol'=>'XAUUSD','direction'=>'BUY','open_time'=>'2026-01-07 11:00:00','close_time'=>'2026-01-07 11:30:00','entry_price'=>'2000.000000','close_price'=>'2000.000000','r_multiple'=>'0.00']]],$csrf);
-    mentalHttpCheck($import['status']===200&&$import['json']['imported_count']===1,'Imported pending order is created without assigning feelings');
+    require_once __DIR__.'/legacy_pending_fixture.php';
+    seedLegacyPendingFixture($pdo,'MENTAL-TEST-PENDING-1','BUY','2026-01-07 11:00:00','2026-01-07 11:30:00','0.00');
+    mentalHttpCheck((int)mentalHttpScalar($pdo,'SELECT COUNT(*) FROM trades WHERE audit_status=:status',['status'=>'pending'])===1,'Existing pending order remains supported after broker importer removal');
     $pendingId=(int)mentalHttpScalar($pdo,'SELECT id FROM trades WHERE external_ticket_id=:ticket',['ticket'=>'MENTAL-TEST-PENDING-1']);$pending=mentalHttpRow($pdo,$pendingId);
     mentalHttpCheck($pending['post_trade_emotion']===null&&($pending['post_trade_notes']===null||$pending['post_trade_notes']===''),'Pending import has no fabricated mental state or reflection');
     $audit=$input;$audit['id']=(string)$pendingId;$audit['post_trade_emotion']='TIRED';$audit['post_trade_notes']='Finished trading and rested.';

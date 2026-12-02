@@ -55,15 +55,15 @@ assert.equal(preferencesMarkup.includes('id="prefBlind"'),false);
 assert.equal(preferencesMarkup.includes('id="prefRonly"'),true);
 console.log('PASS: permanent R-only preferences, currency redaction, CSV privacy, formula escaping and original data preservation.');
 
-assert.equal(prefs.normalize({default_1r_risk:0}).default_1r_risk,100);
+assert.equal('default_1r_risk' in prefs.normalize({default_1r_risk:100}),false,'Removed broker risk setting is discarded');
 prefs.write({...prefs.read(),default_1r_risk:250,language:'en'});
-assert.equal(prefs.read().default_1r_risk,250);
+assert.equal('default_1r_risk' in prefs.read(),false);
 assert.equal(prefs.read().language,'en');
 assert.equal(prefs.normalize({language:'invented'}).language,'zh-CN');
 const pendingCsv=prefs.buildCsv([{symbol:'NAS100',direction:'BUY',trade_time:'2026-01-01 12:00:00',r_multiple:1.85,execution_score:null,audit_status:'pending',external_ticket_id:'X123',import_source:'mt5'}]);
 assert.equal(pendingCsv.includes('待复盘'),true);
 assert.equal(pendingCsv.includes('X123'),true);
-console.log('PASS: local risk baseline, language preference and pending audit CSV metadata.');
+console.log('PASS: retired import risk preference discarded; language and historical audit CSV metadata preserved.');
 
 const mentalTrade={...fixture[0],post_trade_emotion:'FRUSTRATED',post_trade_notes:'=Keep rules; gave back $300 but protected 0R.'};
 const mentalCsv=prefs.buildCsv([mentalTrade]);

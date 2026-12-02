@@ -10,7 +10,7 @@ if (!in_array($remote, ['127.0.0.1', '::1'], true)
     http_response_code(403);
     exit('仅允许本机访问。');
 }
-$scripts = ['/' => 'index.php', '/index.php' => 'index.php', '/dashboard.php' => 'dashboard.php', '/preferences.php' => 'preferences.php', '/gallery.php' => 'gallery.php', '/models.php' => 'models.php', '/session_plan.php' => 'session_plan.php', '/weekly_review.php'=>'weekly_review.php', '/broker_sync.php'=>'broker_sync.php', '/analytics.php' => 'analytics.php', '/api.php' => 'api.php', '/api/parse_statement.php'=>'api/parse_statement.php', '/api/import_trades.php'=>'api/import_trades.php', '/tv_import_and_analyze.php' => 'tv_import_and_analyze.php'];
+$scripts = ['/' => 'index.php', '/index.php' => 'index.php', '/dashboard.php' => 'dashboard.php', '/preferences.php' => 'preferences.php', '/gallery.php' => 'gallery.php', '/models.php' => 'models.php', '/session_plan.php' => 'session_plan.php', '/weekly_review.php'=>'weekly_review.php', '/analytics.php' => 'analytics.php', '/api.php' => 'api.php', '/tv_import_and_analyze.php' => 'tv_import_and_analyze.php'];
 if (isset($scripts[$path])) {
     require __DIR__ . '/' . $scripts[$path];
     return true;

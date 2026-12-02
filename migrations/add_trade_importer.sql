@@ -1,4 +1,5 @@
--- Additive statement-import upgrade. Stop the local server before manual import.
+-- Historical trade metadata compatibility only; broker import has been removed.
+-- Stop the local server before applying this additive schema migration.
 -- The application normally applies this automatically with ensureTradeImportSchema(PDO).
 -- Historical records remain audited/manual, keep their scores, and receive no tickets.
 -- No statement monetary amount is added, copied, archived, or written by this migration.

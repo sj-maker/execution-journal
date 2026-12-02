@@ -82,8 +82,9 @@ try {
     reviewHttpCheck($delete['status']===200&&$delete['json']['review']['is_stale']&&!is_file($runtime.'/'.$entry['local_image_path']),'Deleting own evidence removes only its generated file and invalidates report');
     reviewHttpCheck(is_file($runtime.'/'.$trade['local_image_path']),'Original trade screenshot remains intact after evidence deletion');
     reviewHttpEvidence($tradeId,'PLAN','2026-01-06T09:00:00');reviewHttpJson('/api.php?action=evidence_review',['trade_id'=>$tradeId,'language'=>'en'],$csrf);
-    $pending=reviewHttpJson('/api/import_trades.php',['trades'=>[['external_ticket_id'=>'REVIEW-PENDING-1','import_source'=>'mt5','symbol'=>'XAUUSD','direction'=>'SELL','open_time'=>'2026-01-07 14:00:00','close_time'=>'2026-01-07 14:30:00','entry_price'=>'2000.000000','close_price'=>'2001.000000','r_multiple'=>'-1.00']]],$csrf);
-    reviewHttpCheck($pending['status']===200&&$pending['json']['imported_count']===1,'Imported pending order is available for weekly audit coverage');
+    require_once __DIR__.'/legacy_pending_fixture.php';
+    seedLegacyPendingFixture($pdo,'REVIEW-PENDING-1','SELL','2026-01-07 14:00:00','2026-01-07 14:30:00','-1.00');
+    reviewHttpCheck((int)reviewHttpScalar($pdo,'SELECT COUNT(*) FROM trades WHERE audit_status=:status',['status'=>'pending'])===1,'Existing pending order remains supported after broker importer removal');
     $weekly=reviewHttpJson('/api.php?action=weekly_review&date=2026-01-07');$week=$weekly['json'];
     reviewHttpCheck($weekly['status']===200&&$week['week']['start']==='2026-01-05'&&$week['week']['end']==='2026-01-11'&&count($week['daily'])===7,'Weekly API normalizes selected date to local Monday-Sunday');
     reviewHttpCheck($week['stats']['trade_count']===3&&$week['stats']['pending_count']===1&&$week['stats']['audited_count']===2&&$week['stats']['average_score']==85&&$week['stats']['total_r']==1.5,'Weekly R includes pending outcome while execution averages exclude pending score');

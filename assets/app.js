@@ -437,6 +437,7 @@
     setText('detailModelName',snapshot?.name || '历史模型记录');
     setText('detailModelVersion',snapshot ? `版本 ${snapshot.version} · 已保存快照` : '沿用历史评分');
     setText('detailModelDescription',snapshot?.description || '此记录早于模型库。新交易请从模型库选择自己的 Setup。');
+    window.JournalModelExamples?.render($('detailModelExamples'),snapshot?.reference_images||[],{title:snapshot?.name||''});
     renderReviewRules($('detailModelRules'),rules,snapshot ? trade.self_checks : trade,!snapshot);
 
     form.elements.emotion_tag.value = trade.self_emotion_tag || trade.emotion_tag || 'CALM';
@@ -592,6 +593,7 @@
     $('importForm').elements.model_version.value=model?.version || '';
     $('importModelDescription').toggleAttribute('data-i18n-skip',Boolean(model?.description));
     setText('importModelDescription',model?.description || (model ? '按下列模型标准逐项自评；AI 将结合图表逐项核查。' : '选择已保存的 Setup，AI 只按该模型的标准审图。'));
+    window.JournalModelExamples?.render($('importModelExamples'),model?.reference_images||[],{title:model?.name||''});
     setText('importModelVersion',model ? `${model.name} · v${model.version} · 权重合计 100 分` : '请先选择模型');
     renderReviewRules($('importModelRules'),model?.rules||[],checks);
   }

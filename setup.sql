@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS setup_models (
   name VARCHAR(80) NOT NULL,
   description TEXT NOT NULL,
   rules_json LONGTEXT NOT NULL,
+  reference_images_json LONGTEXT NULL,
   version INT UNSIGNED NOT NULL DEFAULT 1,
   is_active TINYINT UNSIGNED NOT NULL DEFAULT 1,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -154,12 +155,3 @@ CREATE TABLE IF NOT EXISTS weekly_reviews (
   PRIMARY KEY (id),
   UNIQUE KEY uq_weekly_reviews_week_start (week_start)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-
--- Identity binding only: no currency amounts or MT5 password are stored.
-CREATE TABLE IF NOT EXISTS mt5_sync_state (
- id TINYINT UNSIGNED NOT NULL PRIMARY KEY,
- account_hash CHAR(64) NOT NULL,
- bound_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
- last_import_at DATETIME NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

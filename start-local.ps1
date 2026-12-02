@@ -104,7 +104,7 @@ try {
     $status = Invoke-RestMethod -Uri "http://127.0.0.1:$Port/api.php?action=dashboard" -TimeoutSec 15
     if (-not $status.ok -or $null -eq $status.trades) { throw 'The dashboard is not ready. Check config.php and the local logs.' }
     Write-Host "Execution Journal is ready: $url"
-    Write-Host ('Saved trades: {0}. MT5 background synchronization was not started.' -f @($status.trades).Count)
+    Write-Host ('Saved trades: {0}. Your journal is ready.' -f @($status.trades).Count)
     if (-not $NoBrowser) { Start-Process -FilePath $url }
 } catch {
     Write-Error $_.Exception.Message
